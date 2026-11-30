@@ -27,7 +27,7 @@ interface Env {
   GITHUB_TOKEN?: string;
 }
 
-const REPO = 'valedominguezl/isef-main';
+const REPO = 'vibracodeador/isef-main';
 
 /* ───────────────────────── Utilidades ───────────────────────── */
 

@@ -3,7 +3,7 @@ import { GitHubStore, LocalStore, loadPending, savePending, type Change, type Co
 import { clearAdminCache } from './useEntries';
 import { createApi, type AdminApi } from './api';
 
-export const REPO = { owner: 'valedominguezl', repo: 'isef-main', branch: 'main' };
+export const REPO = { owner: 'vibracodeador', repo: 'isef-main', branch: 'main' };
 const TOKEN_KEY = 'isef-admin-token';
 
 type Deploy = { status: string; conclusion: string | null; url: string; createdAt: string } | null;

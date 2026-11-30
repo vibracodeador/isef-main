@@ -9,7 +9,7 @@
 GitHub Actions (`.github/workflows/deploy.yml`) corre los mismos chequeos en cada push (el panel /admin muestra ese estado) y todos los días a las 00:05 (Argentina) dispara un rebuild con el deploy hook (secret `CF_DEPLOY_HOOK`) para actualizar lo que depende de la fecha («¡Nuevo!», novedades recientes, inscripciones). Si un run falla con «The job was not acquired by Runner», es GitHub, no el sitio: se reintenta solo en el próximo push (o *Re-run* en Actions).
 
 ## Configuración en Cloudflare
-- Workers & Pages → Create application → Continue with GitHub → `valedominguezl/isef-main`.
+- Workers & Pages → Create application → Continue with GitHub → `vibracodeador/isef-main`.
 - Build command: `npm run check && npm run build` · Deploy command: `npx wrangler deploy`. Rama de producción: `main`.
 - Node: lo toma de `.nvmrc` (22).
 - Dominio: Worker → Domains → Custom domains `isefsanluis.net` y `www.isefsanluis.net`; `www` → redirección 301 a la raíz con una Redirect Rule de la zona. `campus.isefsanluis.net` apunta al VPS del campus (registro A, con proxy).
@@ -21,7 +21,7 @@ Desde el 25/10/2026 la política *Equipo* está en **Bypass / Everyone**: no se 
 
 Secretos del Worker (Worker → Settings → Variables and Secrets, o `npx wrangler secret put NOMBRE`):
 - `ADMIN_PASSWORD_SHA256`: hash SHA-256 (hex) de la contraseña; no se guarda la contraseña en sí. **Cambiarla:** `printf '%s' 'NUEVA' | sha256sum` → pegar el hash en el secreto (todos los que estaban adentro tienen que volver a ingresar).
-- `GITHUB_TOKEN`: token con permiso de escritura en `valedominguezl/isef-main` (ideal: fine-grained, solo este repo, *Contents: Read and write* + *Actions: Read*). Si vence, el panel avisa «Venció el acceso del sitio a GitHub»: generar otro y reemplazar el secreto.
+- `GITHUB_TOKEN`: token con permiso de escritura en `vibracodeador/isef-main` (ideal: fine-grained, solo este repo, *Contents: Read and write* + *Actions: Read*). Si vence, el panel avisa «Venció el acceso del sitio a GitHub»: generar otro y reemplazar el secreto.
 
 ## Reglas del sitio (en `public/`, se copian a `dist/`)
 - `_redirects`: 301 desde las URLs viejas (`/Carrera`, `/Institucional/Contacto`, `/Cookies`, `/TestHiit`, `/cvGatto.pdf`, …, con y sin barra final) y `/admin/*` → panel. Cloudflare ya sirve `/ruta` desde `ruta.html`, redirige `.html` y la barra final, y responde `404.html` con estado 404 (`wrangler.jsonc`).

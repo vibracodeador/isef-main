@@ -46,7 +46,7 @@ Todo push a `main` (o "Publicar" en el panel) despliega solo: ver [docs/DEPLOY.m
 El proyecto es multiplataforma. Los errores que antes solo aparecían en producción eran por mayúsculas en los imports (Windows no las distingue, Linux sí): ahora `npm run check` y el hook `pre-push` los detectan antes de subir.
 
 1. Instalá [Node 22 LTS](https://nodejs.org) y [Git for Windows](https://git-scm.com).
-2. `git clone git@github.com:valedominguezl/isef-main.git C:\proyectos\isef-main`
+2. `git clone git@github.com:vibracodeador/isef-main.git C:\proyectos\isef-main`
 3. `cd C:\proyectos\isef-main && npm ci && npm run dev`
 
 No copies `node_modules` desde WSL: algunas dependencias (sharp, esbuild) tienen binarios distintos por sistema operativo.
